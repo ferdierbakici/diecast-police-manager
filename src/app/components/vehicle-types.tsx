@@ -12,6 +12,9 @@ export type Vehicle = {
   created_at?: string | null;
   updated_at?: string | null;
   emergency_service?: string | null;
+  local_agency_name?: string | null;
+  registration_plate?: string | null;
+  special_unit?: string | null;
   scale?: string | null;
   model_year?: string | number | null;
   color?: string | null;
