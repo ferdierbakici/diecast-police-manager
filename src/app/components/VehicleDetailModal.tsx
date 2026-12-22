@@ -2,8 +2,8 @@
 
 import { useState, type ReactNode } from "react";
 import {
-  Archive, Box, Calendar, Car, DollarSign, ExternalLink, Factory, Globe,
-  Hammer, Locate, Paintbrush, Pencil, Ruler, ShieldCheck, Star, Tag, Wrench, X,
+  Archive, Calendar, Car, DollarSign, ExternalLink, Factory, Globe,
+  Hammer, MapPin, Paintbrush, Pencil, Ruler, ShieldCheck, Star, Tag, Wrench, X,
 } from "lucide-react";
 import Image from "next/image";
 import { resolveImageUrl } from "@/lib/images";
@@ -155,15 +155,16 @@ export default function VehicleDetailModal({
                 <DetailRow icon={<Tag size={20} className="text-amber-800" />} label="Model Code" value={vehicle.model_code} />
               ) : null}
             </div>
-            <div className="mt-16 border-t border-[#433422]/5 pt-8">
-              <h4 className="mb-8 font-[family-name:var(--font-barlow)] text-[10px] font-bold uppercase tracking-[0.3em] text-[#8a7a64]">Display Info</h4>
-              <div className="grid grid-cols-2 gap-6">
-                <MiniDetail icon={<Archive size={16} />} label="Showcase" value={vehicle.showcase_num} />
-                <MiniDetail icon={<Locate size={16} />} label="Shelf" value={vehicle.shelf_num} />
-                <MiniDetail icon={<Box size={16} />} label="Box" value={vehicle.box_num} />
-                <MiniDetail icon={<Tag size={16} />} label="Exhibit Type" value={vehicle.exhibition_type} />
+            {vehicle.local_agency_name || vehicle.registration_plate || vehicle.special_unit ? (
+              <div className="mt-16 border-t border-[#433422]/5 pt-8">
+                <h4 className="mb-8 font-[family-name:var(--font-barlow)] text-[10px] font-bold uppercase tracking-[0.3em] text-[#8a7a64]">Vehicle Info</h4>
+                <div className="grid grid-cols-2 gap-6">
+                  <MiniDetail icon={<MapPin size={16} />} label="City / Location" value={vehicle.local_agency_name} />
+                  <MiniDetail icon={<Car size={16} />} label="Registration Plate" value={vehicle.registration_plate} />
+                  <MiniDetail icon={<ShieldCheck size={16} />} label="Special Unit" value={vehicle.special_unit} />
+                </div>
               </div>
-            </div>
+            ) : null}
             <div className="mt-14 border-t border-[#433422]/5 pt-8">
               <h4 className="mb-8 font-[family-name:var(--font-barlow)] text-[10px] font-bold uppercase tracking-[0.3em] text-[#8a7a64]">Details</h4>
               <div className="grid grid-cols-2 gap-6">
